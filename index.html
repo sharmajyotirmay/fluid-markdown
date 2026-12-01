@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>fluid-markdown playground</title>
+  <link rel="stylesheet" href="/playground/playground.css" />
+</head>
+<body>
+  <header class="bar">
+    <strong>fluid-markdown</strong>
+    <span class="presets" id="presets"></span>
+    <label>W <input id="w" type="number" min="120" max="3840" step="10" /></label>
+    <label>H <input id="h" type="number" min="120" max="2400" step="10" /></label>
+    <button id="stream" title="Replay the markdown as if an LLM were streaming it">▶ Simulate streaming</button>
+    <label title="Use the paragraph gravity model for line breaks and spacing"><input id="gravity" type="checkbox" /> Gravity paragraphs</label>
+    <label title="Document-level composition: joint choices, relational spacing, grid and rhythm"><input id="compose" type="checkbox" /> Composition</label>
+    <label title="Outline blocks, show gaps and the column grid"><input id="overlay" type="checkbox" /> Show composition</label>
+    <label title="Drag words up/down to change their mass; drag images sideways to move them; drag table headers to change column weight"><input id="drag" type="checkbox" /> Drag to edit</label>
+    <label title="Draw each paragraph's gravity field and origin on the page"><input id="field" type="checkbox" /> Show field</label>
+    <button id="reset-drags" title="Forget all drag edits">Reset drags</button>
+    <a href="/gravity.html">Gravity visualiser →</a>
+    <a href="/flow.html">Airflow demo →</a> <a href="/lab.html">Images &amp; tables lab →</a>
+    <button id="toggle-side">Hide editor</button>
+  </header>
+  <main class="layout">
+    <aside class="side" id="side">
+      <div class="tabs">
+        <button data-tab="md" class="active">Markdown</button>
+        <button data-tab="cfg">Config (JSON)</button>
+        <button data-tab="log">Decisions</button>
+      </div>
+      <textarea id="md" spellcheck="false"></textarea>
+      <div id="cfg-pane" hidden>
+        <textarea id="cfg" spellcheck="false"></textarea>
+        <div class="row"><button id="apply-cfg">Apply config</button><button id="reset-cfg">Reset to defaults</button><span id="cfg-error"></span></div>
+      </div>
+      <div id="log" hidden></div>
+      <div class="row"><button id="reset-md">Reset sample markdown</button><button id="load-ai">Load AI answer sample (HTML images)</button><button id="load-plain">Load plain-text AI answer</button></div>
+    </aside>
+    <section class="stage">
+      <div class="stats" id="stats"></div>
+      <div class="frame" id="frame"></div>
+      <p class="hint">Drag the bottom-right corner of the frame to resize it. The frame scrolls, so its own height is used as the screen height.<br>
+      <b>Drag to edit:</b> drag any word up (heavier) or down (lighter) · drag an image up/down to change its weight, or sideways and release over the left / middle / right third to put it first / above / last · drag a table header up/down · double-click anything edited to reset it.</p>
+    </section>
+  </main>
+  <script type="module" src="/playground/main.ts"></script>
+</body>
+</html>

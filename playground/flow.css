@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2328; background: #f6f8fa; }
+.bar { display: flex; gap: 16px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #d0d7de; flex-wrap: wrap; }
+.bar .hint { color: #59636e; }
+.bar a { color: #0969da; }
+.layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px; align-items: start; }
+.side { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; position: sticky; top: 12px; }
+.lbl { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; height: 170px; font: 12px/1.45 ui-monospace, Menlo, monospace; padding: 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 10px 0; }
+.grid label { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 6px; }
+.grid select { grid-column: span 2; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0; }
+.note { color: #59636e; font-size: 12px; }
+.stats { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 8px; font-size: 11.5px; white-space: pre-wrap; margin: 0; }
+.stage-wrap { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 32px; overflow: auto; }
+.stage { position: relative; margin: 0 auto; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; color: #1f2328; touch-action: none; }
+.overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+.words { position: absolute; inset: 0; }
+.w { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.smooth .w { transition: transform 140ms cubic-bezier(.2,.7,.3,1); }
+.w b { font-weight: 700; }
+.w code { font-family: ui-monospace, Menlo, monospace; background: #eff1f3; border-radius: 4px; padding: 0 2px; }
+.w a { color: #0969da; }
+.obstacle { position: absolute; cursor: grab; user-select: none; touch-action: none; z-index: 2; }
+.obstacle:active { cursor: grabbing; }
+.obstacle img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.obstacle.dragging { filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }

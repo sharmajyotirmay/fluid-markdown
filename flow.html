@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Airflow: drag an image into a paragraph</title>
+  <link rel="stylesheet" href="/playground/flow.css" />
+</head>
+<body>
+  <header class="bar">
+    <strong>Airflow</strong>
+    <span class="hint">Drag the image anywhere in the paragraph. The words flow around it, computed line by line.</span>
+    <a href="/">← layout playground</a>
+    <a href="/gravity.html">Gravity visualiser →</a>
+  </header>
+  <main class="layout">
+    <aside class="side">
+      <label class="lbl">Paragraph (**bold**, *italic*, `code`, [links](#) add mass)</label>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="grid">
+        <label>Width <input id="width" type="range" min="220" max="960" value="720" /><span id="width-v"></span></label>
+        <label>Font <input id="font" type="range" min="12" max="26" value="17" /><span id="font-v"></span></label>
+        <label>Image size <input id="size" type="range" min="40" max="420" value="200" /><span id="size-v"></span></label>
+        <label>Margin <input id="margin" type="range" min="0" max="48" value="12" /><span id="margin-v"></span></label>
+        <label>Min segment <input id="minseg" type="range" min="2" max="20" value="8" /><span id="minseg-v"></span></label>
+        <label>Shape
+          <select id="shape">
+            <option value="rounded">rounded box</option>
+            <option value="rect">box</option>
+            <option value="ellipse">circle / ellipse</option>
+            <option value="alpha" selected>image outline (alpha)</option>
+          </select>
+        </label>
+        <label>Line breaks
+          <select id="mode"><option value="gravity">gravity (DP over segments)</option><option value="greedy">greedy</option></select>
+        </label>
+        <label>Align
+          <select id="align"><option value="start">start</option><option value="justify">justify</option><option value="hug">hug the shape</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label><input id="math" type="checkbox" checked /> Show the math</label>
+        <label><input id="second" type="checkbox" /> Second image</label>
+        <label><input id="smooth" type="checkbox" checked /> Smooth motion</label>
+      </div>
+      <div class="row">
+        <label class="file">Your own image <input id="file" type="file" accept="image/*" /></label>
+      </div>
+      <p class="note">
+        A PNG with a transparent background in <b>image outline</b> mode makes the text follow its silhouette.
+        Each line is a band; every obstacle grown by the margin blocks an interval of that band; the free
+        segments (green) are filled with words in reading order. Slivers narrower than the minimum segment (amber) stay empty.
+      </p>
+      <pre id="stats" class="stats"></pre>
+    </aside>
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="overlay" class="overlay"></canvas>
+        <div id="words" class="words"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/playground/flow.ts"></script>
+</body>
+</html>

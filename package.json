@@ -1,0 +1,60 @@
+{
+  "name": "fluid-markdown",
+  "version": "0.9.0",
+  "description": "Render markdown (and messy AI or scraped text) that adapts every element to its container, using math-based layout: typography solve, gravity line breaking, table and image placement, and text that flows around images.",
+  "keywords": [
+    "markdown",
+    "renderer",
+    "layout",
+    "responsive",
+    "typography",
+    "line-breaking",
+    "knuth-plass",
+    "tables",
+    "llm",
+    "ai",
+    "scraping",
+    "text-wrap",
+    "shape-outside"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/fluid-markdown.js",
+  "module": "./dist/fluid-markdown.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/fluid-markdown.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run check",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "marked": "^18.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

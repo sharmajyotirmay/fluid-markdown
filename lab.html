@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Gravity layout lab: images and tables</title>
+  <link rel="stylesheet" href="/playground/gravity.css" />
+  <link rel="stylesheet" href="/playground/lab.css" />
+</head>
+<body>
+  <header class="bar">
+    <strong>Gravity layout lab</strong>
+    <a href="/">Layout playground</a>
+    <a href="/gravity.html">Paragraph gravity</a>
+    <span class="legend"><b style="color:#d97706">⊕</b> image centre · <b style="color:#7c3aed">⊕</b> text centre · <b style="color:#0969da">⊕</b> combined centre of mass · dashed line = column centre</span>
+  </header>
+
+  <h2 class="section">1. Image + text: where does the image go and how does text flow around it?</h2>
+  <main class="layout">
+    <aside class="side">
+      <div class="row"><label>Column width <input id="mw" type="range" min="240" max="1400" value="900" /> <span id="mw-v"></span></label></div>
+      <div class="row"><label>Screen height <input id="sh" type="range" min="300" max="1400" value="900" /> <span id="sh-v"></span></label></div>
+      <div class="row"><label>Image aspect w/h <input id="aspect" type="range" min="0.4" max="3" step="0.05" value="0.75" /> <span id="aspect-v"></span></label></div>
+      <div class="row"><label>Image natural width <input id="nw" type="range" min="150" max="2400" step="10" value="900" /> <span id="nw-v"></span></label></div>
+      <label class="lbl">Alt text (empty = decorative, light)</label>
+      <input id="alt" type="text" value="Portrait of the engineer who designed the layout engine" />
+      <div class="row"><label><input id="title" type="checkbox" /> has a title / caption</label> <label><input id="rtl" type="checkbox" /> right-to-left</label></div>
+      <label class="lbl">Paragraph next to the image</label>
+      <textarea id="ptext" spellcheck="false"></textarea>
+      <details>
+        <summary>Cost weights</summary>
+        <div id="msliders" class="sliders"></div>
+        <button id="mreset">Reset weights</button>
+      </details>
+    </aside>
+    <section class="stage">
+      <div class="panel">
+        <h3>Winner <span id="winner" class="cost"></span></h3>
+        <canvas id="best"></canvas>
+      </div>
+      <div class="panel">
+        <h3>Best candidate of every layout (lower cost wins; red = not allowed)</h3>
+        <div id="cands" class="cands"></div>
+      </div>
+    </section>
+  </main>
+
+  <h2 class="section">2. Tables: which column gets the most width?</h2>
+  <main class="layout">
+    <aside class="side">
+      <label class="lbl">Table (markdown)</label>
+      <textarea id="tmd" spellcheck="false"></textarea>
+      <div class="row"><label>Table width <input id="tw" type="range" min="240" max="1200" value="620" /> <span id="tw-v"></span></label></div>
+      <div class="row"><label>Gravity exponent <input id="texp" type="range" min="0" max="3" step="0.1" value="1" /> <span id="texp-v"></span></label></div>
+      <div class="row"><label>Header weight <input id="thw" type="range" min="0" max="4" step="0.1" value="1.5" /> <span id="thw-v"></span></label></div>
+      <p class="lbl">Exponent 0 = classic squeeze (width only follows content length). Higher = columns with heavier content (bold, names, numbers, long rare words) win more of the spare width.</p>
+    </aside>
+    <section class="stage">
+      <div class="panel">
+        <h3>Column widths</h3>
+        <div id="tbars"></div>
+      </div>
+      <div class="panel twin">
+        <div><h3>Classic</h3><div id="tclassic" class="tframe"></div></div>
+        <div><h3>Gravity</h3><div id="tgravity" class="tframe"></div></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/playground/lab.ts"></script>
+</body>
+</html>

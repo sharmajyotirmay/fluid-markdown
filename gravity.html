@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Paragraph gravity visualiser</title>
+  <link rel="stylesheet" href="/playground/gravity.css" />
+</head>
+<body>
+  <header class="bar">
+    <strong>Paragraph gravity</strong>
+    <a href="/">← back to the layout playground</a>
+    <a href="/lab.html">Images &amp; tables lab →</a>
+    <span class="legend"><i class="sw"></i> low pull → high pull · <b class="o">⊕</b> origin (centre of mass) · <b class="a">▢</b> anchor word</span>
+  </header>
+  <main class="layout">
+    <aside class="side">
+      <label class="lbl">Paragraph (markdown: **bold**, *italic*, `code`, [links](#) all add mass)</label>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="row">
+        <label>Width <input id="width" type="range" min="160" max="900" value="560" /> <span id="width-v"></span></label>
+      </div>
+      <div class="row">
+        <label>Font <input id="font" type="range" min="12" max="28" value="18" /> <span id="font-v"></span></label>
+      </div>
+      <div class="row">
+        <label>Bodies <select id="gran"><option value="word">each word</option><option value="char">each character</option></select></label>
+        <label>Field <select id="falloff"><option value="inverseSquare">1/r² (local)</option><option value="inverse">1/r (long reach)</option></select></label>
+        <label>Direction <select id="dir"><option value="ltr">left → right</option><option value="rtl">right → left</option></select></label>
+      </div>
+      <div class="row">
+        <label><input id="contours" type="checkbox" checked /> contour lines</label>
+        <label><input id="labels" type="checkbox" checked /> mass labels</label>
+      </div>
+      <details open>
+        <summary>Mass and field weights</summary>
+        <div id="sliders"></div>
+        <button id="reset">Reset weights</button>
+      </details>
+    </aside>
+    <section class="stage">
+      <div class="panel">
+        <h3>Greedy line breaking (browser default) <span id="cost-greedy" class="cost"></span></h3>
+        <canvas id="c-greedy"></canvas>
+      </div>
+      <div class="panel">
+        <h3>Gravity line breaking (avoids cutting strong bonds, avoids heavy widows) <span id="cost-gravity" class="cost"></span></h3>
+        <canvas id="c-gravity"></canvas>
+      </div>
+      <div class="panel">
+        <h3>Heaviest words</h3>
+        <div id="table"></div>
+        <p class="formula">
+          mass = lexical × emphasis × position × repeat<br />
+          field(x, y) = Σ mᵢ · ε² / (dxᵢ'² + dyᵢ² + ε²)  [1/r²]  or  Σ mᵢ · ε / √(dxᵢ'² + dyᵢ² + ε²)  [1/r]<br />
+          dx' = dx / (1 + directionBias) in front of the word, so pull reaches further along the reading direction<br />
+          origin = Σ mᵢ·pᵢ / Σ mᵢ (centre of mass) · anchor = word with the highest mᵢ / distance to origin<br />
+          bond(a, b) = mₐ·m_b (×0.25 across , ; : . ! ?)<br />
+          line cost = raggedWeight·slack² + bondWeight·bond(cut)/m̄² + widow + costPerLine, minimised over all break choices (dynamic programming)
+        </p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/playground/gravity.ts"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+.section { margin: 18px 12px 0; font-size: 16px; }
+.side input[type=text] { width: 100%; font: inherit; padding: 4px 6px; border: 1px solid #c4ccd4; border-radius: 6px; }
+.side textarea { height: 140px; }
+.sliders { display: grid; grid-template-columns: 1fr 120px 40px; gap: 2px 6px; align-items: center; font-size: 12px; margin: 6px 0; }
+.sliders input { width: 100%; }
+.cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cand { border: 1px solid #d1d9e0; border-radius: 6px; padding: 6px; font-size: 11px; }
+.cand.win { border: 2px solid #0969da; }
+.cand.bad { border-color: #cf222e; background: #fff5f5; }
+.cand b { font-size: 12px; }
+.stack-bar { display: flex; height: 8px; margin: 4px 0; border-radius: 4px; overflow: hidden; background: #eee; }
+.stack-bar span { display: block; height: 100%; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #59636e; margin-bottom: 8px; }
+.keys i { display: inline-block; width: 10px; height: 10px; vertical-align: middle; margin-right: 3px; border-radius: 2px; }
+.colbar { display: grid; grid-template-columns: 160px 1fr 90px; gap: 6px; align-items: center; font-size: 12px; margin: 3px 0; }
+.colbar .track { position: relative; height: 18px; background: #f6f8fa; border-radius: 3px; }
+.colbar .track span { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.twin { display: grid; grid-template-columns: 1fr; gap: 12px; overflow: auto; }
+.tframe { border: 1px dashed #9aa5b1; }
