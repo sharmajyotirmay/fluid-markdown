@@ -2,7 +2,7 @@
 
 **Markdown that fits any screen, laid out by math instead of hand-written CSS.**
 
-fluid-markdown renders markdown, and the messy text that AI models and scrapers produce, into a layout that adapts **every element** to the space it has. It measures the container in characters and solves for:
+fluid-markdown renders markdown into a layout that adapts **every element** to the space it has. It measures the container in characters and solves for:
 - font size, line length and line height
 - how big each image should be and where it goes
 - whether a table stays a table, squeezes, scrolls or becomes cards
@@ -18,20 +18,17 @@ Every decision is logged with its reason and the numbers behind it.
 
 ## Why
 
-If you show scraped data or LLM answers, you usually end up hand-tuning CSS for every shape of content: a wide table on a phone, a thumbnail next to a title, a plain-text answer with no markdown at all. fluid-markdown aims to make those choices for you, from measurable quantities, and to let you override any of them.
+Different screens and different documents usually mean hand-tuned CSS. fluid-markdown makes those layout choices from measurable quantities, and lets you override any of them.
 
 | | |
 |---|---|
 | **Fits the container, not the viewport.** Body size aims for ~66 characters per line, is never below the reader's base size, and keeps ≥ 15 lines visible on short screens. | **Tables choose their own form.** Natural, squeezed (with column widths weighted by content), cards, or scroll, picked by a cost function. |
 | **Gravity line breaking.** Words have mass (meaning, emphasis, position, rarity, entities like prices). A Knuth–Plass-style optimiser avoids splitting strongly bound words. | **Images find their place.** Stack, side by side or wrapped, at grid widths, scored by readability, empty space, balance and size. |
-| **Reads messy input.** HTML `<img>` tags, plain-text answers with tab tables and "4.9 (84.6K) · Hospital · Open" place cards, and entity-damaged pastes. | **Everything is inspectable.** A decision log explains each choice. A playground, a field visualiser and drag-to-edit let you see the model. |
+| **Reads varied input.** Images, tables, and text that is only loosely structured. | **Everything is inspectable.** A decision log explains each choice. A playground, a field visualiser and drag-to-edit let you see the model. |
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/plain-answer-phone.png" alt="Plain-text AI answer rendered on a phone: headings, place cards with ratings, map links"><br><sub>A plain-text AI answer on a phone: headings, place cards and map links are inferred.</sub></td>
-<td width="50%"><img src="docs/images/drag-to-edit.png" alt="Drag to edit: the gravity field and origin of each paragraph drawn on the page"><br><sub>Drag to edit: words, images and columns have mass. The field and origin are drawn live.</sub></td>
-</tr>
-</table>
+![Drag to edit: the gravity field and origin of each paragraph drawn on the page](docs/images/drag-to-edit.png)
+
+*Drag to edit: words, images and columns have mass. The field and origin are drawn live.*
 
 ## Quick start
 
@@ -46,7 +43,7 @@ npm run dev          # playground at http://localhost:5173
 
 | Page | What it shows |
 |---|---|
-| `/` (index.html) | The playground: device presets, resizable frame, live markdown editor, config editor, decision log, streaming simulation, AI-answer samples, gravity/composition/drag toggles |
+| `/` (index.html) | The playground: device presets, resizable frame, live markdown editor, config editor, decision log, streaming simulation, sample documents, gravity/composition/drag toggles |
 | `/gravity.html` | Paragraph gravity: word masses as a heat map, origin, gravity vs greedy line breaks |
 | `/lab.html` | Image + text candidates and table column widths, with their costs |
 | `/flow.html` | Airflow: drag images into a paragraph and watch the text flow around them |
@@ -71,7 +68,7 @@ const view = createFluidMarkdown(document.getElementById('answer')!, markdown, {
   onLayout: (info) => console.table(info.decisions),
 });
 
-view.update(nextMarkdown);                   // e.g. while an LLM response streams in
+view.update(nextMarkdown);                   // e.g. while more text arrives
 view.setConfig({ tables: { variant: 'cards' } });
 view.setInteractive(true, { overlay: true }); // drag to edit + field overlay
 view.destroy();
@@ -165,7 +162,7 @@ src/            the library (TypeScript)
   rules/          table, image, media gravity, code
   interactive.ts  drag editing, field overlay
 playground/     demo pages (index, gravity, lab, flow)
-fixtures/       real AI answers used by tests and the playground
+fixtures/       sample documents used by tests and the playground
 tests/          vitest unit tests
 docs/           technical description, guides, images
 ```
@@ -173,7 +170,7 @@ docs/           technical description, guides, images
 ## Limits (honest list)
 
 - The weights are reasoned defaults checked visually, not fitted to reading-speed data.
-- Plain-text inference is heuristic. It handles common AI-answer shapes but can misread unusual text. It only switches on when at most 15% of lines use markdown, and every guess is logged.
+- Plain-text inference is heuristic. It handles common document shapes but can misread unusual text. It only switches on when at most 15% of lines use markdown, and every guess is logged.
 - Headings are not yet draggable bodies. Text wrapped around a floated image uses the browser's line breaking.
 - Airflow is a standalone layout for one paragraph. It is not yet used for figures inside rendered markdown. With the obstacle in the middle of a narrow column, reading across the gap gets hard.
 - Raw HTML other than `<img>` is shown as text, never executed.
